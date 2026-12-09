@@ -1,0 +1,58 @@
+// Vertex shader
+const vertexShaderSource = `
+attribute vec3 vertex;
+attribute vec3 normal;
+attribute vec2 texCoord;
+
+uniform mat4 ModelViewMatrix;
+uniform mat4 ProjectionMatrix;
+uniform mat4 NormalMatrix;
+
+varying vec3 vEyePos;
+varying vec3 vNormal;
+varying vec2 vTexCoord;
+
+void main() {
+    vec4 eyePos = ModelViewMatrix * vec4(vertex, 1.0);
+    vEyePos = eyePos.xyz;
+    vNormal = (NormalMatrix * vec4(normal, 0.0)).xyz;
+    vTexCoord = texCoord;
+
+    gl_Position = ProjectionMatrix * eyePos;
+}`;
+
+// Fragment shader
+const fragmentShaderSource = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+   precision highp float;
+#else
+   precision mediump float;
+#endif
+
+uniform vec3 lightPosition;
+uniform vec4 color;
+uniform sampler2D uTexture;
+
+varying vec3 vEyePos;
+varying vec3 vNormal;
+varying vec2 vTexCoord;
+
+void main() {
+    vec4 texColor = texture2D(uTexture, vTexCoord);
+
+    vec3 N = normalize(vNormal);
+    if (!gl_FrontFacing) {
+        N = -N;
+    }
+
+    vec3 L = normalize(lightPosition - vEyePos);
+    vec3 V = normalize(-vEyePos);
+    vec3 R = reflect(-L, N);
+
+    float ambient = 0.35;
+    float diffuse = max(dot(N, L), 0.0);
+    float specular = pow(max(dot(R, V), 0.0), 32.0) * 0.3;
+
+    vec3 finalColor = texColor.rgb * color.rgb * (ambient + diffuse) + vec3(1.0) * specular;
+    gl_FragColor = vec4(finalColor, texColor.a);
+}`;

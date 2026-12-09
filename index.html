@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Wellenkugel — Texture Mapping with MIP Levels (CGW)</title>
+    <style>
+        body {
+            background-color: #EEEEEE;
+            font-family: sans-serif;
+            margin: 16px;
+        }
+        .controls {
+            margin: 10px 0 14px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+    </style>
+
+    <script src="./Utils/trackball-rotator.js"></script>
+    <script src="./Utils/m4.js"></script>
+    <script src="./shader.gpu"></script>
+    <script src="./TextureHandler.js"></script>
+    <script src="./main.js"></script>
+</head>
+<body onload="init()">
+    <h2>Wellenkugel — Texture Mapping with MIP Levels (CGW)</h2>
+    <p>Drag to rotate. Use mouse wheel to zoom (Distance: <strong id="distValue">3.5</strong>).</p>
+
+    <div class="controls">
+        <label>U Detailing (<span id="uValue">40</span>):
+            <input type="range" id="uSlider" min="10" max="100" value="40">
+        </label>
+        <label>V Detailing (<span id="vValue">40</span>):
+            <input type="range" id="vSlider" min="10" max="100" value="40">
+        </label>
+    </div>
+
+    <div id="canvas-holder">
+        <canvas width="600" height="600" id="webglcanvas" style="background-color: #001a1a;"></canvas>
+    </div>
+</body>
+</html>
